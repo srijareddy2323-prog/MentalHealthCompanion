@@ -1,7 +1,6 @@
 package srijareddy.s3612607.mentalhealthcompanion
 
 
-import android.R.attr.password
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -43,7 +42,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontVariation.weight
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview

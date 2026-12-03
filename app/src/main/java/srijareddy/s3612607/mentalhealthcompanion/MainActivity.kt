@@ -37,8 +37,6 @@ import srijareddy.s3612607.mentalhealthcompanion.ui.theme.MentalHealthCompanion
 
 class MainActivity : ComponentActivity() {
 
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
