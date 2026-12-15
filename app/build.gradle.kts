@@ -1,9 +1,12 @@
+import com.android.build.gradle.ProguardFiles.getDefaultProguardFile
 import org.gradle.kotlin.dsl.implementation
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services")
+
+    id("com.google.devtools.ksp")
 
 }
 
@@ -66,4 +69,12 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation("androidx.compose:compose-bom:latest-version")
+
+    implementation(libs.material.icons.extended)
+
+    val roomVersion = "2.7.0-alpha11" // 👈 Upgrade this
+    implementation("androidx.room:room-runtime:$roomVersion")
+    ksp("androidx.room:room-compiler:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+
 }

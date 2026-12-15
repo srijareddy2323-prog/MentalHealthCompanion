@@ -238,6 +238,10 @@ fun loginUser(accountData: AccountData, context: Context, onLoginSuccess: () -> 
 
                     Toast.makeText(context, "Login Sucessfull", Toast.LENGTH_SHORT).show()
 
+                    AppUserData.saveLoginStatus(context, true)
+                    AppUserData.saveUserName(context, dbData.fullname)
+                    AppUserData.saveUserEmail(context, dbData.email)
+
                     onLoginSuccess.invoke()
 
                 } else {

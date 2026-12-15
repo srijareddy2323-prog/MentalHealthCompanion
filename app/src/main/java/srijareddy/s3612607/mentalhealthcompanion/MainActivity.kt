@@ -24,14 +24,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import kotlinx.coroutines.delay
+import srijareddy.s3612607.mentalhealthcompanion.appdata.WellnessDatabase
+import srijareddy.s3612607.mentalhealthcompanion.appdata.WellnessRepository
 import srijareddy.s3612607.mentalhealthcompanion.ui.theme.MentalHealthCompanion
 
 
@@ -41,16 +40,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        val database = WellnessDatabase.getInstance(applicationContext)
+        val repository = WellnessRepository(database)
+
         setContent {
             MentalHealthCompanion {
-                MyAppScreens()
+                MyAppScreens(repository)
             }
         }
     }
 }
 
 @Composable
-fun MyAppScreens() {
+fun MyAppScreens(repository: WellnessRepository) {
 
     val navController = rememberNavController()
     val context = LocalContext.current
@@ -73,9 +75,22 @@ fun MyAppScreens() {
         }
 
         composable(AppScreens.Home.route) {
-            UserHomeScreen()
-        }
+            val mainNavController = rememberNavController()
+            UserHomeScreen(
+                navController = mainNavController,
+                repository = repository,
+                onLogout = {
+                    AppUserData.saveLoginStatus(context, false)
 
+                    navController.navigate(AppScreens.Login.route) {
+                        popUpTo(navController.graph.id) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
 
 
     }
@@ -90,12 +105,21 @@ fun HTStatusChecker(navController: NavController) {
     LaunchedEffect(Unit) {
         delay(3000)
 
+        if (AppUserData.getLoginStatus(context)) {
 
+            navController.navigate(AppScreens.Home.route) {
+                popUpTo(AppScreens.Splash.route) {
+                    inclusive = true
+                }
+            }
+        } else {
             navController.navigate(AppScreens.Login.route) {
                 popUpTo(AppScreens.Splash.route) {
                     inclusive = true
                 }
             }
+
+        }
 
 
     }
