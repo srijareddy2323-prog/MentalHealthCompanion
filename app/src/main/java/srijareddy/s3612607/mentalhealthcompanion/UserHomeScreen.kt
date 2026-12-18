@@ -220,7 +220,7 @@ private fun HomeDashboard(
                     )
                     Text(
                         "Take a moment for yourself",
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF25332D)
                     )
